@@ -137,6 +137,18 @@ Structured rubric templates are available under [`docs/pt-BR/instrumentos/`](doc
 
 The Maven project is configured in [`pom.xml`](pom.xml). Exact versions or identifiers not already confirmed must be recorded as actually observed during the experiment and must not be reconstructed by assumption.
 
+## Reproduce the study suites
+
+Download or clone this repository and open a terminal in the project directory. With Python 3.9+, JDK 21, Maven and a running Docker engine with Compose, run:
+
+```bash
+python3 scripts/reproduce.py
+```
+
+The script starts the pinned local Petstore container, waits for its OpenAPI endpoint and runs the three committed suites in sequence. Reports are saved to `target/surefire-reports/`. Pass `manual`, `chatgpt` or `copilot` to run one suite. The first run may download the Docker image and Maven dependencies. The script prints the command to stop the container after use.
+
+To generate a new suite, copy the [ChatGPT prompt](prompts/reproducao-chatgpt.txt) or the [GitHub Copilot Chat prompt](prompts/reproducao-github-copilot.txt) into a fresh session. Supply the [Maven configuration](pom.xml), [API configuration](src/test/java/config/ApiConfig.java) and [preserved OpenAPI contract](docs/api-specification/swagger-petstore-openapi.json) as context. Save the three returned files at their specified paths in a separate working copy, then run the script for that approach. Record the tool or model version, initial output and any edits made before running the test. These prompts were prepared after the study from its preserved artifacts for new reproductions. See the [record of missing historical interaction evidence](docs/pt-BR/Registro_de_Desvios_e_Limitacoes_da_Execucao_Final.md).
+
 ## Quick technical execution
 
 Prerequisites: Java 21, Maven, and Docker with Docker Compose.

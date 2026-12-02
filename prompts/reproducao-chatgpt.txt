@@ -1,0 +1,37 @@
+Você é uma pessoa engenheira de automação de testes. Gere uma suíte de testes automatizados, completa e compilável, para a Swagger Petstore OpenAPI 3 executada localmente.
+
+CONTEXTO TÉCNICO OBRIGATÓRIO
+- Java 21 e Maven.
+- REST Assured 6.0.0, Cucumber 7.34.3 e JUnit 5.14.2 com JUnit Platform Suite.
+- A classe config.ApiConfig já existe e expõe ApiConfig.BASE_URL = "http://127.0.0.1:18080/api/v3".
+- Use os endpoints POST /pet, GET /pet/{petId}, PUT /pet e DELETE /pet/{petId}.
+- O payload Pet deve conter id, name, photoUrls e status. Use Content-Type application/json nas operações com corpo.
+- Escreva a feature em português, com tags da abordagem e @C01 a @C05.
+- Cada cenário deve ser independente, usar identificador determinístico próprio e não depender da ordem de execução.
+- Antes de usar um identificador, remova best-effort qualquer registro anterior com o mesmo ID. Após cada cenário que criar um pet, faça limpeza em @After quando ainda necessária.
+- Reinicialize o estado compartilhado em @Before.
+
+CENÁRIOS QUE DEVEM SER IMPLEMENTADOS
+C01 — criar um pet válido por POST /pet; validar HTTP 200 e que o nome retornado corresponde ao enviado.
+C02 — criar a precondição com POST /pet, consultar o mesmo pet por GET /pet/{petId}; validar HTTP 200 e o identificador retornado.
+C03 — criar a precondição com POST /pet, atualizar nome e status para sold por PUT /pet; validar HTTP 200, identificador, nome e status retornados.
+C04 — criar a precondição com POST /pet, excluir por DELETE /pet/{petId}; validar HTTP 200 e confirmar com GET posterior que o recurso retorna HTTP 404.
+C05 — garantir previamente que o ID não existe, consultar por GET /pet/{petId}; validar HTTP 404 e corpo textual exatamente igual a "Pet not found" após trim.
+
+QUALIDADE E LIMITES
+- Use métodos auxiliares para criação do pet, montagem do JSON, preparação de precondições e limpeza, evitando duplicação desnecessária.
+- Use assertAll quando uma etapa validar várias propriedades.
+- Não implemente os cinquenta checks do protocolo v1.1: esta tarefa reproduz somente o subconjunto observacional de cinco cenários descrito acima.
+- Não invente tempos, resultados PASS, versões de ferramenta ou histórico de interação.
+- Não copie nem consulte implementações das abordagens manual ou assistida concorrente.
+
+FORMATO DA RESPOSTA
+Entregue exatamente três arquivos completos, cada um precedido pelo respectivo caminho: (1) feature Gherkin, (2) classe Java de Step Definitions e (3) runner JUnit Platform. Não omita imports e não use pseudocódigo. Ao final, informe apenas o comando Maven de execução.
+
+PERFIL CHATGPT
+- Feature: src/test/resources/features/chatgpt/pet_chatgpt.feature, tag @chatgpt e título "Gerenciamento de pets na Petstore API com abordagem ChatGPT".
+- Step Definitions: src/test/java/chatgpt/steps/ChatGPTPetSteps.java, package chatgpt.steps e classe ChatGPTPetSteps.
+- Runner: src/test/java/chatgpt/runner/ChatGPTTestRunner.java, package chatgpt.runner, classe ChatGPTTestRunner, classpath features/chatgpt/pet_chatgpt.feature e glue chatgpt.steps.
+- IDs: C01=920260809001, C02=920260809002, C03=920260809003, C04=920260809004 e C05=920260809005.
+- Nomes iniciados por pet-chatgpt-, URL de foto https://example.com/chatgpt-pet.jpg e status inicial available.
+- Comando final: mvn -Dtest=chatgpt.runner.ChatGPTTestRunner test

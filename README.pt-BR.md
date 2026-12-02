@@ -78,6 +78,20 @@ A fase Petstore utiliza a **Swagger Petstore OpenAPI 3**. Consulte [`docs/pt-BR/
 - Swagger Petstore OpenAPI 3;
 - Docker com Docker Compose.
 
+## Como reproduzir as suítes do estudo
+
+Baixe ou clone este repositório e abra um terminal na pasta do projeto. Com Python 3.9 ou superior, JDK 21, Maven e Docker em execução com Compose, rode:
+
+```bash
+python3 scripts/reproduce.py
+```
+
+O script inicia o contêiner local da Petstore na versão fixada pelo projeto, aguarda a API e executa as três suítes versionadas em sequência. Os relatórios ficam em `target/surefire-reports/`. Para rodar uma única suíte, acrescente `manual`, `chatgpt` ou `copilot` ao comando. Na primeira execução, Docker e Maven podem baixar a imagem e as dependências. Ao final, o script informa como parar o contêiner.
+
+Para **gerar uma suíte nova**, copie o [prompt do ChatGPT](prompts/reproducao-chatgpt.txt) ou o [prompt do GitHub Copilot Chat](prompts/reproducao-github-copilot.txt) para uma sessão nova. Forneça como contexto o [pom.xml](pom.xml), a [classe ApiConfig](src/test/java/config/ApiConfig.java) e o [contrato OpenAPI preservado](docs/api-specification/swagger-petstore-openapi.json). Salve os três arquivos retornados nos caminhos indicados, em uma cópia separada do projeto. Execute o script com a abordagem correspondente e registre a ferramenta ou versão do modelo, a resposta inicial e os ajustes feitos antes da execução.
+
+Os prompts de reprodução foram elaborados após o estudo com base nos artefatos preservados e correspondem ao subconjunto observado C01–C05. A disponibilidade dos registros históricos está descrita no [registro de desvios e limitações](docs/pt-BR/Registro_de_Desvios_e_Limitacoes_da_Execucao_Final.md).
+
 ## Execução técnica rápida
 
 Pré-requisitos: Java 21, Maven e Docker com Docker Compose.
